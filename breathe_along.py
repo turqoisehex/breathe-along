@@ -14,8 +14,8 @@ try:
 
     gi.require_version("Gdk", "3.0")
     gi.require_version("Gtk", "3.0")
-    from gi.repository import Gdk, Gio, GLib, Gtk
     import cairo
+    from gi.repository import Gdk, Gio, GLib, Gtk
 except (ImportError, ValueError) as error:
     print(
         "Breathe Along requires GTK 3, PyGObject, and Cairo.\n"
@@ -24,7 +24,7 @@ except (ImportError, ValueError) as error:
     )
     raise SystemExit(1) from error
 
-from breathing_core import BreathingSettings, breath_amount, load_settings, save_settings, update_settings
+from breathing_core import BreathingSettings, breath_amount, load_settings, save_settings, update_settings  # noqa: I001
 
 
 APP_ID = "io.github.turqoisehex.BreatheAlong"
