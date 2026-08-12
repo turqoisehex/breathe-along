@@ -20,7 +20,7 @@ jobs:
       - name: Lint
         run: ruff check breathe_along.py breathing_core.py tests/
       - name: Test
-        run: pytest -q
+        run: python -m pytest -q
       - name: Verify GTK startup
         run: |
           set +e
