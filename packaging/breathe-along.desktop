@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Breathe Along
+Comment=Ambient breathing circle
+Exec=breathe-along
+Icon=breathe-along
+Terminal=false
+Categories=Utility;Accessibility;
+StartupNotify=false

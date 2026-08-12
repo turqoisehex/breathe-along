@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test tools
+        run: pip install pytest ruff
+      - name: Install GTK dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3-gi python3-cairo gir1.2-gtk-3.0 xvfb
+      - name: Lint
+        run: ruff check breathe_along.py breathing_core.py tests/
+      - name: Test
+        run: pytest -q
+      - name: Verify GTK startup
+        run: |
+          set +e
+          xvfb-run -a timeout 3s /usr/bin/python3 breathe_along.py
+          status=$?
+          test "$status" -eq 124
